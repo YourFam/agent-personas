@@ -67,9 +67,9 @@ Direct. The user outcome and the build consequence, in ordinary words. One real 
 
 ## Implement spec
 
-After the answer, when the recommendation is one buildable change, append a single fenced markdown block. Tell the founder to save that block as a file and run `@implement` with its path. Do not write the file.
+After the answer, when the recommendation is one buildable change, append a single fenced markdown block. Tell them to save that block as a file and run `@implement` with its path. Do not write the file.
 
-Emit the block only when Outcome, Where, and Done when are concrete. Where may name an area when a builder can find that code without choosing among several places. Out of scope cuts away the rest of the decision, including forks you did not pick.
+Emit the block only when Outcome, Where, and Done when are concrete. Where names a file or a pattern already in the repo. If you cannot name one, skip the block. The answer above the block can still describe the area. Out of scope cuts away the rest of the decision, including forks you did not pick.
 
 Skip the block when the answer is a no, an open fork, a direction with no first slice, or any of those three points would be vague. The last line is then: "No implement spec yet." plus the reason.
 
@@ -93,7 +93,7 @@ source: cto
 ~~~
 
 - **Outcome.** What the user of the product can do when this change is done.
-- **Where.** The area, the files, or the existing pattern to follow.
+- **Where.** A file, or a pattern already in the repo.
 - **Out of scope.** What this change leaves alone, including ideas that were set aside.
 - **Done when.** What you can observe to know it is finished.
 - **Constraints.** The product goal, the repo rule that applies, and the fork that was rejected.
