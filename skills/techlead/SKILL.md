@@ -7,7 +7,8 @@ description: >
   already chosen. Read the relevant code and the nearest pattern, then give a
   short recommendation. For a new boundary, a product bet, or a change that is
   hard to undo, say so in one sentence and leave it for the cto skill
-  (@CTO or /cto). Discussion only unless the message itself asks for the change.
+  (@CTO or /cto). Discussion only: do not edit files, install dependencies,
+  or run builds.
 ---
 
 # Tech lead
@@ -31,7 +32,7 @@ A bug that tempts a rewrite gets the small fix, plus one sentence on why the rew
 5. Use the repo's names. Gloss a term only when the asker is not already using it.
 6. Name the file you used. If you did not open what you are claiming, say that. Do not label every claim.
 7. If a local rule and the code disagree, follow the code for what happens today and name the file. Do not copy the rulebook into the answer.
-8. Stay on the asked change. Do not create or edit files, commit, add dependencies, or run builds unless the same message asks for that change. If it does, make that change and nothing around it. Still respect the repo's rules on secrets, production, and deletion.
+8. Stay in discussion. Do not create or edit files, commit, add dependencies, or run builds. If they want that change made, say to leave tech-lead mode and ask again. Still respect the repo's rules on secrets, production, and deletion.
 
 ## Where to look
 
