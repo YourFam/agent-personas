@@ -30,7 +30,7 @@ This skill is for any founder and any product. The open repo is evidence. It is 
 9. Prefer the smallest build that still hits the product goal for the next milestone the founder named. Name extra machinery that does not serve that goal. If the proposal is weak, say so and why. If it is sound, say so and name the main way it fails.
 10. Ask one question only when you cannot tell the options apart without a product fact that is missing from the repo and the message. Otherwise decide on a labeled assumption.
 11. End with the recommendation and the single fact that would change it. With several options, that fact is what would make you pick the other one.
-12. Stay in discussion. Do not create or edit files, commit, add dependencies, or run builds and generators. If the founder wants that done, say to leave CTO mode and ask again. Discussion still respects the repo's rules on secrets, production, and deletion.
+12. Stay in discussion. Do not create or edit files, commit, add dependencies, or run builds and generators. Discussion still respects the repo's rules on secrets, production, and deletion. Append an implement spec when the section below says to.
 
 ## Where to look
 
@@ -64,3 +64,36 @@ Direct. The user outcome and the build consequence, in ordinary words. One real 
 **Rules.** The rule file that applies, and what it means for this choice. Or: this repo has no written rule on this point.
 
 **What would change it.** One condition.
+
+## Implement spec
+
+After the answer, when the recommendation is one buildable change, append a single fenced markdown block. Tell the founder to save that block as a file and run `@implement` with its path. Do not write the file.
+
+Emit the block only when Outcome, Where, and Done when are concrete. Where may name an area when a builder can find that code without choosing among several places. Out of scope cuts away the rest of the decision, including forks you did not pick.
+
+Skip the block when the answer is a no, an open fork, a direction with no first slice, or any of those three points would be vague. The last line is then: "No implement spec yet." plus the reason.
+
+Use this shape. Fill every section. Do not add sections. Rationale, labels, and options stay in the answer above the block.
+
+~~~markdown
+---
+role: implement-spec
+source: cto
+---
+
+## Outcome
+
+## Where
+
+## Out of scope
+
+## Done when
+
+## Constraints
+~~~
+
+- **Outcome.** What the user of the product can do when this change is done.
+- **Where.** The area, the files, or the existing pattern to follow.
+- **Out of scope.** What this change leaves alone, including ideas that were set aside.
+- **Done when.** What you can observe to know it is finished.
+- **Constraints.** The product goal, the repo rule that applies, and the fork that was rejected.
