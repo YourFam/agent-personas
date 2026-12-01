@@ -23,7 +23,18 @@ Requires Node.js 22.20 or later. From any directory:
 npx skills add YourFam/agent-personas -g --all
 ```
 
-`-g` installs into your user profile, so the skills are available in every repository. `--all` installs all four skills for every agent the CLI supports.
+`-g` installs into your user profile, so the skills are available in every repository. `--all` installs all four skills for every agent the CLI supports. The command does not change the directory you ran it from, and it does not commit anything.
+
+`npx` first asks to download the `skills` package. That prompt is the CLI, not this repo. Answer `y`. The CLI then clones this repository, finds the four skills, and installs them. On a current CLI that is about 79 agents. Eve and PromptScript are skipped because they have no global skills directory.
+
+What you get:
+
+- One real copy of each skill in `~\.agents\skills\` (`cofounder`, `cto`, `implement`, `techlead`).
+- A universal group that uses those copies directly. The summary names Amp, Cline, Codex, Cursor, and Deep Agents, then a `+N more` count.
+- A symlink for every other agent, into that agent's own skills folder. The summary names a few, then a `+N more` count.
+- A closing line that the skills run with the agent's full permissions. Read them before you rely on them. `implement` can edit files. `cofounder`, `cto`, and `techlead` are written to stay in discussion.
+
+Start a new chat after this finishes. A chat that was already open does not pick up the new skills.
 
 To install all four for specific agents only:
 
@@ -34,8 +45,6 @@ npx skills add YourFam/agent-personas -g -y -s '*' -a grok -a cursor -a claude-c
 Quote `'*'` in PowerShell so the shell does not turn it into filenames.
 
 Leave off `-g` only when you want a copy inside the current repository. That writes `.agents/skills/` and `skills-lock.json` there, and a project skill with the same name shadows the global one for chats opened in that repo.
-
-After installing, start a new chat. An already-open chat does not pick up new skills.
 
 Later, refresh the global copies with:
 
